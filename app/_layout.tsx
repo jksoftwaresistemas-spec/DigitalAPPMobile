@@ -15,6 +15,7 @@ import {
 } from '@expo-google-fonts/poppins';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import React from 'react';
 
 // Impede a tela de splash de sumir sozinha antes do tempo
 SplashScreen.preventAutoHideAsync();

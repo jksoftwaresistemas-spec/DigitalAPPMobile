@@ -18,6 +18,12 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+
+  // 🔐 NOVO ÍCONE LOGIN
+  'person.fill': 'account-circle',
+  'lock.fill': 'lock',
+  'rectangle.portrait.and.arrow.right': 'login',
+
 } as IconMapping;
 
 /**

@@ -1,37 +1,62 @@
+import { HapticTab } from '@/components/haptic-tab';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#f3b41b',
-        tabBarInactiveTintColor: '#888',
+        tabBarActiveTintColor: '#f3b41b', // Amarelo Digital Net
+        tabBarInactiveTintColor: '#ffffff', // Ícones inativos em branco para contraste
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarStyle: {
-          backgroundColor: '#091e56',
+          backgroundColor: '#091e56', // Azul Escuro Digital Net
+          borderTopWidth: 0,
           height: Platform.OS === 'ios' ? 88 : 65,
           paddingBottom: Platform.OS === 'ios' ? 30 : 10,
         },
       }}>
+      
+      {/* Rota da Home */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'Início',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
+
+      {/* Rota de Login */}
       <Tabs.Screen
-        name="explore"
+        name="login"
         options={{
-          title: 'Explorar',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Minha Conta',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.fill" color={color} />,
         }}
       />
+
+      {/* Rota de Cidades - Caso queira que ela apareça no menu inferior */}
+      <Tabs.Screen
+        name="cidades"
+        options={{
+          title: 'Cidades',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="map.fill" color={color} />,
+          href: null, 
+        }}
+      />
+
+      <Tabs.Screen
+        name="planos"
+        options={{
+          title: 'Planos',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="map.fill" color={color} />,
+          href: null, 
+        }}
+      />
+      
     </Tabs>
   );
 }
