@@ -5,18 +5,29 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
+      <Stack
+        screenOptions={{
+          // Isso remove a barra de navegação padrão de TODAS as telas do Stack
+          // permitindo que sua topNav personalizada apareça sozinha
+          headerShown: false, 
+        }}
+      >
+        {/* O (tabs) cuida da navegação inferior */}
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        
+        {/* Tela de login registrada sem cabeçalho nativo */}
+        <Stack.Screen 
+          name="login" 
+          options={{ 
+            presentation: 'modal', // Mantém o efeito de subir como um slide
+            headerShown: false    // Garante que o cabeçalho nativo não apareça aqui
+          }} 
+        />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

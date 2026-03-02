@@ -1,53 +1,59 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
+// constants/themes.ts
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+// Suas cores de marca
+const brandBlue = '#091e56';
+const brandYellow = '#f3b41b';
 
 export const Colors = {
   light: {
     text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
+    background: '#FFFFFF',
+    tint: brandBlue, // Azul como cor de destaque no modo claro
     icon: '#687076',
     tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    tabIconSelected: brandBlue,
+    primary: brandBlue,
+    secondary: brandYellow,
   },
   dark: {
     text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
+    background: '#091e56', // Fundo azul escuro para o modo dark
+    tint: brandYellow, // Amarelo como cor de destaque no modo dark
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    tabIconSelected: brandYellow,
+    primary: brandYellow,
+    secondary: brandBlue,
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
+export const Fonts = {
+  // Definindo Poppins como a família principal
+  sans: 'Poppins', 
   default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    regular: 'Poppins',
+    medium: 'PoppinsMedium',
+    bold: 'PoppinsBold',
   },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+  ...Platform.select({
+    ios: {
+      sans: 'Poppins',
+      serif: 'Georgia',
+      rounded: 'Poppins',
+      mono: 'Courier New',
+    },
+    default: {
+      sans: 'Poppins',
+      serif: 'serif',
+      rounded: 'normal',
+      mono: 'monospace',
+    },
+    web: {
+      sans: "Poppins, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+      serif: "Georgia, 'Times New Roman', serif",
+      rounded: "Poppins, 'SF Pro Rounded', sans-serif",
+      mono: "SFMono-Regular, Consolas, 'Liberation Mono', monospace",
+    },
+  }),
+};
