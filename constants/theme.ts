@@ -1,7 +1,6 @@
 // constants/themes.ts
 import { Platform } from 'react-native';
 
-// Suas cores de marca
 const brandBlue = '#091e56';
 const brandYellow = '#f3b41b';
 
@@ -9,7 +8,7 @@ export const Colors = {
   light: {
     text: '#11181C',
     background: '#FFFFFF',
-    tint: brandBlue, // Azul como cor de destaque no modo claro
+    tint: brandBlue,
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected: brandBlue,
@@ -18,8 +17,8 @@ export const Colors = {
   },
   dark: {
     text: '#ECEDEE',
-    background: '#091e56', // Fundo azul escuro para o modo dark
-    tint: brandYellow, // Amarelo como cor de destaque no modo dark
+    background: '#091e56',
+    tint: brandYellow,
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
     tabIconSelected: brandYellow,
@@ -28,32 +27,41 @@ export const Colors = {
   },
 };
 
+// Criamos uma constante para a fonte base para não repetir código
+const primaryFont = 'Poppins';
+
 export const Fonts = {
-  // Definindo Poppins como a família principal
-  sans: 'Poppins', 
+  // Configuração para uso geral
   default: {
-    regular: 'Poppins',
-    medium: 'PoppinsMedium',
+    regular: primaryFont,
+    medium: 'PoppinsSemiBold', // Ajustado para o nome que carregamos no _layout
     bold: 'PoppinsBold',
   },
+  // Aqui resolvemos o conflito: Platform.select agora monta o objeto completo
   ...Platform.select({
     ios: {
-      sans: 'Poppins',
+      sans: primaryFont,
       serif: 'Georgia',
-      rounded: 'Poppins',
+      rounded: primaryFont,
       mono: 'Courier New',
     },
-    default: {
-      sans: 'Poppins',
+    android: {
+      sans: primaryFont,
       serif: 'serif',
       rounded: 'normal',
       mono: 'monospace',
     },
     web: {
-      sans: "Poppins, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-      serif: "Georgia, 'Times New Roman', serif",
-      rounded: "Poppins, 'SF Pro Rounded', sans-serif",
-      mono: "SFMono-Regular, Consolas, 'Liberation Mono', monospace",
+      sans: `${primaryFont}, system-ui, -apple-system, sans-serif`,
+      serif: "Georgia, serif",
+      rounded: `${primaryFont}, sans-serif`,
+      mono: "monospace",
     },
+    default: {
+      sans: primaryFont,
+      serif: 'serif',
+      rounded: 'normal',
+      mono: 'monospace',
+    }
   }),
 };

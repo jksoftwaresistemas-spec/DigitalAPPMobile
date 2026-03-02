@@ -84,15 +84,15 @@ export default function LoginScreen() {
                                 selectionColor="#f3b41b"
                             />
                             {/* Ícone de visualizar senha DENTRO do input wrapper */}
-                            <TouchableOpacity 
-                                style={styles.eyeIconContainer} 
+                            <TouchableOpacity
+                                style={styles.eyeIconContainer}
                                 onPress={() => setSecureText(!secureText)}
                                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                             >
-                                <Ionicons 
-                                    name={secureText ? "eye-off-outline" : "eye-outline"} 
-                                    size={22} 
-                                    color="#999" 
+                                <Ionicons
+                                    name={secureText ? "eye-off-outline" : "eye-outline"}
+                                    size={22}
+                                    color="#999"
                                 />
                             </TouchableOpacity>
                         </View>
@@ -156,8 +156,7 @@ const styles = StyleSheet.create({
     brandName: {
         color: '#091e56',
         fontSize: 28,
-        fontFamily: 'Poppins',
-        fontWeight: '900',
+        fontFamily: 'PoppinsBlack', 
         textAlign: 'center',
     },
     brandSubtitle: {
